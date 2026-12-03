@@ -88,6 +88,15 @@ function trackEvent(eventName: string) {
           (window as any).fbq('trackCustom', eventName);
         }
       }
+
+      // Fire Google Tag Manager events
+      if (typeof window !== 'undefined') {
+        (window as any).dataLayer = (window as any).dataLayer || [];
+        (window as any).dataLayer.push({
+          event: 'custom_tracking_event',
+          event_name: eventName
+        });
+      }
     }
   }
 }
